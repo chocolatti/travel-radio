@@ -321,39 +321,20 @@ function playSelectedStation() {
 }
 
 
-
 async function getCityImage(city) {
 
-    const url =
-        "https://api.unsplash.com/search/photos?query="
-        + encodeURIComponent(city + " city")
-        + "&orientation=landscape&per_page=1";
-
-    const response = await fetch(url, {
-        headers: {
-            Authorization: "Client-ID " + UNSPLASH_KEY
-        }
-    });
+    const response = await fetch(
+        `/api/city-image?city=${encodeURIComponent(city)}`
+    );
 
     if (!response.ok) {
-        throw new Error("Unsplash image search failed");
+        throw new Error("Could not get city image.");
     }
 
-    const data = await response.json();
-
-    if (data.results.length === 0) {
-        return null;
-    }
-
-    let photo = data.results[0];
-
-    return {
-        image: photo.urls.regular,
-        page: photo.links.html,
-        photographer: photo.user.name,
-        photographerPage: photo.user.links.html
-    };
+    return await response.json();
 }
+
+
 
 function displayImage(image) {
 
