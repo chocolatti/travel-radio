@@ -1,0 +1,556 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #b8a47e;
+    color: #38291e;
+    font-family: Copperplate, Papyrus, fantasy;
+}
+
+header {
+    text-align: center;
+    margin: 40px 0;
+}
+
+h1 {
+    font-size: 42px;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #82715e;
+}
+
+
+.search-section {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    max-width: 550px;
+    margin: 35px auto;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #b8a68e;
+    border-radius: 25px;
+    font-size: 15px;
+}
+
+.search-section button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #51402e;
+    color: white;
+    cursor: pointer;
+}
+
+.search-section button:hover {
+    background: #806448;
+}
+
+#message {
+    text-align: center;
+    color: #82715e;
+    margin: 25px;
+    font-family: 'Geist', monospace;
+}
+
+
+
+.radio-section {
+    width: 100%;
+    margin: 50px auto;
+}
+
+.radio-shell {
+    position: relative;
+    max-width: 680px;
+    margin: 55px auto 30px;
+    padding: 22px;
+
+    background: linear-gradient(
+        135deg,
+        #95613d,
+        #603c27 45%,
+        #392719
+    );
+
+    border: 7px solid #422b1b;
+    border-radius: 28px;
+
+    box-shadow:
+        0 15px 25px rgba(40, 25, 12, 0.35),
+        inset 0 2px 5px rgba(255,255,255,0.2);
+}
+
+
+.radio-shell::before {
+    content: "";
+    position: absolute;
+    width: 38%;
+    height: 25px;
+    top: -39px;
+    left: 31%;
+
+    border: 9px solid #30251e;
+    border-bottom: none;
+    border-radius: 30px 30px 0 0;
+}
+
+
+.radio-top {
+    padding: 12px;
+    background: linear-gradient(
+        135deg,
+        #d99b65,
+        #a9683e
+    );
+
+    border: 5px solid #4a3020;
+    border-radius: 16px;
+}
+
+.photo-frame {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+
+    background: #4b382a;
+    border: 5px solid #49301f;
+    border-radius: 8px;
+}
+
+#cityImage {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.photo-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 25px 18px 16px;
+
+    color: white;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.8)
+    );
+}
+
+#cityName {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.weather-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#temperature {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#weatherDescription {
+    font-size: 14px;
+}
+
+
+#imageCredit {
+    margin: 8px 0 0;
+    text-align: right;
+    font-size: 10px;
+    color: #49301f;
+}
+
+#imageCredit a {
+    color: #49301f;
+}
+
+
+.radio-bottom {
+    margin-top: 18px;
+    padding: 18px 15px;
+
+    background: linear-gradient(
+        145deg,
+        #392b20,
+        #201a15
+    );
+
+    border: 4px solid #2b2119;
+    border-radius: 12px;
+}
+
+
+.radio-display {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 12px;
+
+    background: #c7c49a;
+    color: #343827;
+
+    border: 4px solid #17130f;
+    border-radius: 6px;
+
+    text-align: center;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.radio-brand {
+    margin: 0 0 8px;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.radio-display h3 {
+    margin: 5px 0;
+    font-family: Georgia, serif;
+    font-size: 18px;
+}
+
+#radioStatus {
+    margin: 7px 0 0;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+
+.frequency-scale {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    max-width: 480px;
+    margin: 22px auto 25px;
+    padding: 10px 8px;
+
+    color: #e5c99b;
+    font-family: 'Victor Mono', monospace;
+    font-size: 11px;
+
+    border-top: 3px solid #c59a5d;
+    border-bottom: 3px solid #c59a5d;
+}
+
+
+
+.channel-knobs {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 25px;
+
+    margin: 25px auto;
+    max-width: 430px;
+}
+
+.channel-knob {
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 7px solid #30241a;
+
+    background: #7b6749;
+
+    color: #302115;
+
+    box-shadow:
+        0 7px 0 #17110c,
+        inset 0 3px 7px rgba(255,255,255,0.55),
+        inset 0 -5px 8px rgba(0,0,0,0.35);
+
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+.channel-knob::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 28px;
+    margin-top: -75px;
+    border-radius: 5px;
+    background: #49301e;
+}
+
+.channel-knob:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.channel-knob.active {
+    transform: translateY(4px);
+
+    box-shadow:
+        0 2px 0 #17110c,
+        inset 0 3px 8px rgba(0,0,0,0.35);
+}
+
+.channel-number {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.channel-name {
+    max-width: 95px;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+#radioAudioContainer {
+    max-width: 420px;
+    margin: 15px auto 0;
+}
+
+#radioAudioContainer audio {
+    display: block;
+    width: 100%;
+}
+
+.radio-controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 25px;
+    max-width: 430px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.power-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.power-button {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+
+    background:#50321f;
+
+    border: 5px solid #261b13;
+    color: #302115;
+
+    box-shadow:
+        0 5px 0 #17110c,
+        inset 0 2px 5px rgba(255,255,255,0.4);
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.power-symbol {
+    font-size: 28px;
+}
+
+.power-button:hover {
+    filter: brightness(1.15);
+}
+
+.power-button.on {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #738b5e,
+        #315b24 65%,
+        #0c170d
+    );
+
+    color: white;
+
+    box-shadow:
+        0 2px 0 #17110c,
+        0 0 12px rgba(145, 220, 115, 0.5);
+
+    transform: translateY(3px);
+}
+
+
+.volume-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 160px;
+}
+
+.volume-control label,
+.control-label {
+    color: #e5c99b;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#volumeValue {
+    color: #e5c99b;
+    font-size: 15px;
+}
+
+#volumeSlider {
+    width: 150px;
+    height: 8px;
+    padding: 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: #17110c;
+    border: 1px solid #c59a5d;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#volumeSlider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #f3d4a7,
+        #b98251 65%,
+        #70462c
+    );
+
+    border: 3px solid #30241a;
+    box-shadow: 0 2px 3px rgba(0,0,0,0.4);
+}
+
+#volumeSlider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+
+    background: #c38e5c;
+    border: 3px solid #30241a;
+    cursor: pointer;
+}
+
+
+.radio-display {
+    transition: 0.3s;
+}
+
+.radio-display:not(.display-on) {
+    background: #77745c;
+    color: #454638;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.radio-display.display-on {
+    background: #d9d6a6;
+    color: #343827;
+    box-shadow:
+        inset 0 2px 8px rgba(0,0,0,0.2),
+        0 0 12px rgba(221, 221, 151, 0.25);
+}
+
+
+#radioAudioContainer audio {
+    display: none;
+}
+
+
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .search-section {
+        flex-direction: column;
+    }
+
+    .search-section input,
+    .search-section button {
+        width: 100%;
+    }
+
+    .radio-shell {
+        padding: 12px;
+        margin-top: 45px;
+    }
+
+    .photo-frame {
+        height: 230px;
+    }
+
+    #cityName {
+        font-size: 22px;
+    }
+
+    .channel-knob {
+        width: 105px;
+        height: 105px;
+    }
+
+    .frequency-scale {
+        font-size: 9px;
+    }
+
+     .radio-controls {
+        gap: 12px;
+        padding: 12px 5px;
+    }
+
+    .power-button {
+        width: 58px;
+        height: 58px;
+    }
+
+    #volumeSlider {
+        width: 125px;
+    }
+
+    .volume-control {
+        min-width: 130px;
+    }
+}
