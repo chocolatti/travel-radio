@@ -13,7 +13,6 @@
 
 <body>
 
-    <!-- Page header -->
     <header>
         <h1>TRAVEL RADIO</h1>
         <p>Take a journey through the sounds of the world.</p>
@@ -22,7 +21,6 @@
 
     <main>
 
-        <!-- City search -->
         <section class="search-section">
 
             <input
@@ -38,19 +36,15 @@
         </section>
 
 
-        <!-- Status message -->
         <p id="message">
             Enter a city to begin your journey.
         </p>
 
-
-        <!-- Portable radio -->
         <section class="radio-section">
 
             <div class="radio-shell">
 
 
-                <!-- Upper half: city photograph -->
                 <div class="radio-top">
 
                     <div class="photo-frame">
@@ -60,7 +54,7 @@
                             alt="Photograph of your destination"
                         >
 
-                        <!-- City name and weather -->
+           
                         <div class="photo-overlay">
 
                             <h2 id="cityName"></h2>
@@ -83,11 +77,9 @@
                 </div>
 
 
-                <!-- Lower half: radio controls -->
-                
+     
                 <div class="radio-bottom">
 
-                    <!-- Station display -->
                     <div class="radio-display" id="radioDisplay">
 
                         <p class="radio-brand">TRAVEL RADIO</p>
@@ -99,10 +91,10 @@
                     </div>
 
 
-                    <!-- Power and volume controls -->
+
                     <div class="radio-controls">
 
-                        <!-- Power button -->
+
                         <div class="power-control">
 
                             <button id="powerButton" class="power-button"
@@ -118,7 +110,6 @@
                         </div>
 
 
-                        <!-- Volume control -->
                         <div class="volume-control">
 
                             <label for="volumeSlider">VOLUME</label>
@@ -138,19 +129,15 @@
                     </div>
 
 
-                    <!-- Two channel knobs -->
                     <div id="radioStations" class="channel-knobs">
                         <!-- JavaScript creates the two channel knobs here -->
                     </div>
 
-
-                    <!-- Audio player -->
                     <div id="radioAudioContainer"></div>
 
                 </div>
 
 
-                    <!-- Frequency scale -->
                     <div class="frequency-scale">
 
                         <span>88</span>
@@ -163,18 +150,13 @@
                     </div>
 
 
-                    <!-- Two channel knobs -->
-                    <div
-                        id="radioStations"
-                        class="channel-knobs"
-                    >
-                        <!-- JavaScript creates the two knobs here -->
+                    <div id="radioStations" class="channel-knobs">
+    
                     </div>
 
 
-                    <!-- Audio player -->
                     <div id="radioAudioContainer">
-                        <!-- JavaScript creates the audio player here -->
+
                     </div>
 
                 </div>
@@ -186,13 +168,11 @@
     </main>
 
 
-    <!-- Footer -->
     <footer>
-        <p>Weather powered by OpenMeteo · Radio powered by Radio Browser</p>
+        <p>Weather powered by OpenMeteo · Radio powered by Radio Browser · Photo powered by Unplash</p>
     </footer>
 
 
-    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
