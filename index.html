@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Radio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Page header -->
+    <header>
+        <h1>TRAVEL RADIO</h1>
+        <p>Take a journey through the sounds of the world.</p>
+    </header>
+
+
+    <main>
+
+        <!-- City search -->
+        <section class="search-section">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter a destination city..."
+            >
+
+            <button id="searchButton">
+                Tune In
+            </button>
+
+        </section>
+
+
+        <!-- Status message -->
+        <p id="message">
+            Enter a city to begin your journey.
+        </p>
+
+
+        <!-- Portable radio -->
+        <section class="radio-section">
+
+            <div class="radio-shell">
+
+
+                <!-- Upper half: city photograph -->
+                <div class="radio-top">
+
+                    <div class="photo-frame">
+
+                        <img
+                            id="cityImage"
+                            alt="Photograph of your destination"
+                        >
+
+                        <!-- City name and weather -->
+                        <div class="photo-overlay">
+
+                            <h2 id="cityName"></h2>
+
+                            <div class="weather-info">
+
+                                <span id="temperature"></span>
+
+                                <span id="weatherDescription"></span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Image attribution -->
+                    <p id="imageCredit"></p>
+
+                </div>
+
+
+                <!-- Lower half: radio controls -->
+                
+                <div class="radio-bottom">
+
+                    <!-- Station display -->
+                    <div class="radio-display" id="radioDisplay">
+
+                        <p class="radio-brand">TRAVEL RADIO</p>
+
+                        <h3 id="stationName">SELECT A CHANNEL</h3>
+
+                        <p id="radioStatus">RADIO OFF</p>
+
+                    </div>
+
+
+                    <!-- Power and volume controls -->
+                    <div class="radio-controls">
+
+                        <!-- Power button -->
+                        <div class="power-control">
+
+                            <button id="powerButton" class="power-button"
+                                aria-label="Turn radio on or off"
+                                aria-pressed="false">
+
+                                <span class="power-symbol">⏻</span>
+
+                            </button>
+
+                            <span class="control-label">POWER</span>
+
+                        </div>
+
+
+                        <!-- Volume control -->
+                        <div class="volume-control">
+
+                            <label for="volumeSlider">VOLUME</label>
+
+                            <input
+                                type="range"
+                                id="volumeSlider"
+                                min="0"
+                                max="100"
+                                value="50"
+                            >
+
+                            <span id="volumeValue">50%</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Two channel knobs -->
+                    <div id="radioStations" class="channel-knobs">
+                        <!-- JavaScript creates the two channel knobs here -->
+                    </div>
+
+
+                    <!-- Audio player -->
+                    <div id="radioAudioContainer"></div>
+
+                </div>
+
+
+                    <!-- Frequency scale -->
+                    <div class="frequency-scale">
+
+                        <span>88</span>
+                        <span>92</span>
+                        <span>96</span>
+                        <span>100</span>
+                        <span>104</span>
+                        <span>108 MHz</span>
+
+                    </div>
+
+
+                    <!-- Two channel knobs -->
+                    <div
+                        id="radioStations"
+                        class="channel-knobs"
+                    >
+                        <!-- JavaScript creates the two knobs here -->
+                    </div>
+
+
+                    <!-- Audio player -->
+                    <div id="radioAudioContainer">
+                        <!-- JavaScript creates the audio player here -->
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>Weather powered by OpenMeteo · Radio powered by Radio Browser</p>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
