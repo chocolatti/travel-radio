@@ -45,7 +45,8 @@ async function searchCity() {
         let results = await Promise.allSettled([
             getWeather(location.name, location.country),
             getLocalRadio(location.name, location.country),
-            getCityImage(location.name)
+            getCityImage(location.name),
+            getCityNews(location.name)
         ]);
 
         if (results[0].status === "fulfilled") {
@@ -70,6 +71,10 @@ async function searchCity() {
             document.getElementById("imageCredit").textContent =
                 "City image unavailable.";
             console.error("Image error:", results[2].reason);
+        }
+
+        if (results[3].status === "fulfilled") {
+            displayNews(results[3].value);
         }
 
         document.getElementById("message").textContent =
@@ -133,6 +138,30 @@ function displayWeather(weather) {
         weather.conditions;
 }
 
+
+async function getCityNews(city) {
+
+    const response = await fetch(
+        `/api/city-news?city=${encodeURIComponent(city)}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Could not retrieve city news.");
+    }
+
+    const data = await response.json();
+
+    return data.headlines;
+}
+
+function displayNews(headlines) {
+
+    document.getElementById("newsLine1").textContent =
+        headlines[0] || "LOCAL NEWS TRANSMISSION";
+
+    document.getElementById("newsLine2").textContent =
+        headlines[1] || "CITY / CULTURE / EVENTS";
+}
 
 async function getLocalRadio(city, country) {
 

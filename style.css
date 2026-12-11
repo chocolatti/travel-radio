@@ -237,7 +237,61 @@ input {
     letter-spacing: 2px;
 }
 
+.radio-shell {
+    position: relative;
+    overflow: hidden;
+}
 
+.text-layer {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    font-family: monospace;
+    font-size: 11px;
+    color: #eee4ce;
+}
+
+.newsline-one {
+    top: 18%;
+    left: 0;
+    width: 100%;
+}
+
+.newsline-one span {
+    display: inline-block;
+    animation: moveLeft 28s linear infinite;
+}
+
+.newsline-two {
+    top: 35%;
+    right: 8px;
+    writing-mode: vertical-rl;
+}
+
+.newsline-two span {
+    display: inline-block;
+    animation: moveUp 35s linear infinite;
+}
+
+@keyframes moveLeft {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes moveUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(-100%);
+    }
+}
 
 .frequency-scale {
     display: flex;
