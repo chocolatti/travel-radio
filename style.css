@@ -239,7 +239,7 @@ input {
 
 .radio-shell {
     position: relative;
-    overflow: hidden;
+    z-index: 2;
 }
 
 .radio-section {
@@ -257,47 +257,109 @@ input {
     color: #A65E43;
 }
 
-.layer-one {
-    top: 15%;
+
+.news-one {
+    top: 5%;
     left: -100%;
-    width: 100%;
-    overflow: visible;
+    animation: moveRight 35s linear infinite;
 }
 
-.layer-one span {
-    display: inline-block;
-    animation: newsAcross 35s linear infinite;
+
+.news-two {
+    top: 35%;
+    right: -100%;
+    animation: moveLeft 42s linear infinite;
 }
 
-.layer-two {
+
+.news-three {
     top: 100%;
-    left: 15%;
+    left: 5%;
     writing-mode: vertical-rl;
-}
-
-.layer-two span {
-    display: inline-block;
-    animation: newsVertical 40s linear infinite;
+    animation: moveUp 38s linear infinite;
 }
 
 
-@keyframes newsAcross {
+.news-four {
+    top: -100%;
+    right: 5%;
+    writing-mode: vertical-rl;
+    animation: moveDown 45s linear infinite;
+}
+
+
+.news-five {
+    bottom: 8%;
+    left: -100%;
+    animation: moveRight 50s linear infinite;
+}
+
+
+.news-six {
+    top: 70%;
+    left: -100%;
+    animation: moveDiagonal 55s linear infinite;
+}
+
+.news-one,
+.news-four {
+    font-size: 14px;
+}
+
+.news-three,
+.news-six {
+    font-size: 8px;
+    opacity: 0.55;
+}
+
+.news-two,
+.news-five {
+    font-size: 20px;
+    opacity: 0.75;
+}
+
+@keyframes moveRight {
     from {
         transform: translateX(0);
     }
-
     to {
         transform: translateX(200vw);
     }
 }
 
-@keyframes newsVertical {
+@keyframes moveLeft {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-200vw);
+    }
+}
+
+@keyframes moveUp {
     from {
         transform: translateY(0);
     }
-
     to {
         transform: translateY(-150vh);
+    }
+}
+
+@keyframes moveDown {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(150vh);
+    }
+}
+
+@keyframes moveDiagonal {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(200vw, -100vh);
     }
 }
 
