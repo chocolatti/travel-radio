@@ -392,36 +392,20 @@ async function getCityImage(city) {
 
 
 
-function displayImage(image) {
-
+function displayImage(imageData) {
     const cityImage = document.getElementById("cityImage");
-    const credit = document.getElementById("imageCredit");
+    const imageCredit = document.getElementById("imageCredit");
 
-    if (!image) {
-        credit.textContent = "No city image found.";
-        return;
-    }
+    cityImage.src = imageData.imageUrl;
 
-    cityImage.src = image.image;
-    cityImage.style.display = "block";
-
-    credit.innerHTML = "";
-
-    let link = document.createElement("a");
-    link.href = image.photographerPage;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = image.photographer;
-
-    credit.appendChild(link);
-
-    credit.appendChild(document.createTextNode(" / "));
-
-    let source = document.createElement("a");
-    source.href = image.page;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-    source.textContent = "Unsplash";
-
-    credit.appendChild(source);
+    imageCredit.innerHTML = `
+        Photo by
+        <a href="${imageData.photographerLink}" target="_blank">
+            ${imageData.photographer}
+        </a>
+        on
+        <a href="${imageData.photoLink}" target="_blank">
+            Unsplash
+        </a>
+    `;
 }
