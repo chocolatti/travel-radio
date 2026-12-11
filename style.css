@@ -242,54 +242,62 @@ input {
     overflow: hidden;
 }
 
+.radio-section {
+    position: relative;
+    overflow: visible;
+}
+
 .text-layer {
     position: absolute;
-    z-index: 5;
+    z-index: 3;
     pointer-events: none;
     white-space: nowrap;
-    overflow: hidden;
     font-family: monospace;
-    font-size: 11px;
-    color: #eee4ce;
+    font-size: 12px;
+    color: #A65E43;
 }
 
-.newsline-one {
-    top: 18%;
-    left: 0;
+.layer-one {
+    top: 15%;
+    left: -100%;
     width: 100%;
+    overflow: visible;
 }
 
-.newsline-one span {
+.layer-one span {
     display: inline-block;
-    animation: moveLeft 28s linear infinite;
+    animation: newsAcross 35s linear infinite;
 }
 
-.newsline-two {
-    top: 35%;
-    right: 8px;
+.layer-two {
+    top: 100%;
+    left: 15%;
     writing-mode: vertical-rl;
 }
 
-.newsline-two span {
+.layer-two span {
     display: inline-block;
-    animation: moveUp 35s linear infinite;
+    animation: newsVertical 40s linear infinite;
 }
 
-@keyframes moveLeft {
+
+@keyframes newsAcross {
     from {
-        transform: translateX(100%);
+        transform: translateX(0);
     }
+
     to {
-        transform: translateX(-100%);
+        transform: translateX(200vw);
     }
 }
 
-@keyframes moveUp {
+@keyframes newsVertical {
     from {
-        transform: translateY(100%);
+        transform: translateY(0);
     }
+
     to {
-        transform: translateY(-100%);
+        transform: translateY(-150vh);
     }
 }
 
