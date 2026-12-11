@@ -29,7 +29,7 @@ export default async function handler(req, res) {
             search: city,
             search_fields: "title,description",
             language: "en",
-            limit: "10",
+            limit: "20",
             sort: "published_on"
         }).toString();
 
@@ -65,7 +65,7 @@ export default async function handler(req, res) {
         const headlines = (data.data || [])
             .map(article => article.title)
             .filter(Boolean)
-            .slice(0, 10);
+            .slice(0, 6);
 
         return res.status(200).json({
             headlines: headlines
