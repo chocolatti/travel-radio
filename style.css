@@ -259,16 +259,15 @@ input {
 
 
 .news-one {
-    top: 5%;
-    left: -100%;
+    top: 15%;
+    left: 0;
     animation: moveRight 35s linear infinite;
 }
 
-
 .news-two {
-    top: 35%;
-    right: -100%;
-    animation: moveLeft 42s linear infinite;
+    top: 65%;
+    left: 0;
+    animation: moveRight 48s linear infinite;
 }
 
 
@@ -320,10 +319,11 @@ input {
 
 @keyframes moveRight {
     from {
-        transform: translateX(0);
+        transform: translateX(-100%);
     }
+
     to {
-        transform: translateX(200vw);
+        transform: translateX(100vw);
     }
 }
 
