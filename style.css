@@ -13,8 +13,7 @@ body {
 
 header {
     text-align: center;
-    margin: 40px 0;
-    margin-bottom: 10px;
+    margin: 25px 0 5px;
 }
 
 h1 {
@@ -35,8 +34,7 @@ header p {
     justify-content: center;
     gap: 10px;
     max-width: 550px;
-    margin: 35px auto;
-    margin-bottom: 8px;
+    margin: 15px auto 5px;
 }
 
 input {
@@ -64,25 +62,22 @@ input {
 #message {
     text-align: center;
     color: #82715e;
-    margin: 25px;
+    margin: 8px 0;
     font-family: 'Geist', monospace;
 }
 
-
-
 .radio-section {
     width: 100%;
-    margin: 50px auto;
+    margin: 0 auto;
     position: relative;
     overflow: visible;
-    margin-top: 0;
     padding-top: 0;
 }
 
 .radio-shell {
     position: relative;
     max-width: 680px;
-    margin: 55px auto 30px;
+    margin: 15px auto 30px;
     padding: 22px;
 
     background: linear-gradient(
