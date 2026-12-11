@@ -1,4 +1,3 @@
-
 export default async function handler(req, res) {
 
     const city = req.query.city;
@@ -12,32 +11,56 @@ export default async function handler(req, res) {
     const API_KEY = process.env.THENEWSAPI_KEY;
 
     if (!API_KEY) {
+        console.error("THENEWSAPI_KEY is missing.");
+
         return res.status(500).json({
             error: "News API key is missing."
         });
     }
 
     try {
+
         const url = new URL(
             "https://api.thenewsapi.com/v1/news/all"
         );
 
         url.search = new URLSearchParams({
             api_token: API_KEY,
-            search: `"${city}"`,
+            search: city,
             search_fields: "title,description",
             language: "en",
             limit: "3",
             sort: "published_on"
-        });
+        }).toString();
 
         const response = await fetch(url);
 
-        if (!response.ok) {
-            throw new Error("News API request failed.");
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                `News API returned an invalid response. HTTP status: ${response.status}`
+            );
         }
 
-        const data = await response.json();
+        if (!response.ok) {
+
+            console.error(
+                "TheNewsAPI error:",
+                response.status,
+                data
+            );
+
+            return res.status(502).json({
+                error: "TheNewsAPI rejected the request.",
+                status: response.status,
+                details: data
+            });
+        }
 
         const headlines = (data.data || [])
             .map(article => article.title)
@@ -49,10 +72,12 @@ export default async function handler(req, res) {
         });
 
     } catch (error) {
-        console.error(error);
+
+        console.error("News function error:", error);
 
         return res.status(500).json({
-            error: "Could not retrieve news."
+            error: "Could not retrieve news.",
+            details: error.message
         });
     }
 }
