@@ -76,8 +76,9 @@ input {
 
 .radio-shell {
     position: relative;
+    z-index: 2;
     max-width: 680px;
-    margin: 15px auto 30px;
+    margin: 10px auto 30px;
     padding: 22px;
 
     background: linear-gradient(
@@ -270,7 +271,7 @@ input {
 .news-two {
     top: 65%;
     left: 0;
-    animation: moveRight 48s linear infinite;
+    animation: moveLeft 42s linear infinite;
 }
 
 
