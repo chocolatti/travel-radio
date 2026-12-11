@@ -13,7 +13,7 @@ body {
 
 header {
     text-align: center;
-    margin: 25px 0 5px;
+    margin: 10px 0 5px;
 }
 
 h1 {
@@ -62,7 +62,7 @@ input {
 #message {
     text-align: center;
     color: #82715e;
-    margin: 8px 0;
+    margin: 4px 0 0;
     font-family: 'Geist', monospace;
 }
 
@@ -74,11 +74,12 @@ input {
     padding-top: 0;
 }
 
+
 .radio-shell {
     position: relative;
     z-index: 2;
     max-width: 680px;
-    margin: 10px auto 30px;
+    margin: 0 auto 30px;
     padding: 22px;
 
     background: linear-gradient(
@@ -643,8 +644,8 @@ input {
     }
 
     .radio-shell {
-        padding: 12px;
-        margin-top: 45px;
+    padding: 12px;
+    margin-top: 0;
     }
 
     .photo-frame {
