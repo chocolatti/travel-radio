@@ -39,130 +39,100 @@
 
         <section class="radio-section">
 
-            <div class="radio-shell">
+        <div class="text-layer layer-one">
+            <span id="newsLine1">LOCAL NEWS TRANSMISSION</span>
+        </div>
 
-                <div class="radio-top">
+        <div class="text-layer layer-two">
+            <span id="newsLine2">CITY / CULTURE / EVENTS</span>
+        </div>
 
-                    <div class="photo-frame">
+        <div class="radio-shell">
 
-                        <img
-                            id="cityImage"
-                            alt="Photograph of your destination"
-                        >
+            <div class="radio-top">
 
-                        <div class="photo-overlay">
+                <div class="photo-frame">
 
-                            <h2 id="cityName"></h2>
+                    <img
+                        id="cityImage"
+                        alt="Photograph of your destination"
+                    >
 
-                            <div class="weather-info">
+                    <div class="photo-overlay">
+                        <h2 id="cityName"></h2>
 
-                                <span id="temperature"></span>
-
-                                <span id="weatherDescription"></span>
-
-                            </div>
-
+                        <div class="weather-info">
+                            <span id="temperature"></span>
+                            <span id="weatherDescription"></span>
                         </div>
-
                     </div>
-
-                    <p id="imageCredit"></p>
 
                 </div>
 
-
-                <div class="text-layer layer-one">
-                    <span id="newsLine1">LOCAL NEWS TRANSMISSION</span>
-                </div>
-
-                <div class="text-layer layer-two">
-                    <span id="newsLine2">CITY / CULTURE / EVENTS</span>
-                </div>
-
-
-
-                <div class="radio-bottom">
-
-                    <div class="radio-display" id="radioDisplay">
-
-                        <p class="radio-brand">TRAVEL RADIO</p>
-
-                        <h3 id="stationName">SELECT A CHANNEL</h3>
-
-                        <p id="radioStatus">RADIO OFF</p>
-
-                    </div>
-
-
-                    <div class="frequency-scale">
-
-                        <span>88</span>
-                        <span>92</span>
-                        <span>96</span>
-                        <span>100</span>
-                        <span>104</span>
-                        <span>108 MHz</span>
-
-                    </div>
-
-
-                    <div class="radio-controls">
-
-                        <div class="power-control">
-
-                            <button
-                                id="powerButton"
-                                class="power-button"
-                                aria-label="Turn radio on or off"
-                                aria-pressed="false"
-                            >
-                                <span class="power-symbol">⏻</span>
-                            </button>
-
-                            <span class="control-label">POWER</span>
-
-                        </div>
-
-
-                        <div class="volume-control">
-
-                            <label for="volumeSlider">VOLUME</label>
-
-                            <input
-                                type="range"
-                                id="volumeSlider"
-                                min="0"
-                                max="100"
-                                value="50"
-                            >
-
-                            <span id="volumeValue">50%</span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div id="radioStations" class="channel-knobs"></div>
-
-
-                    <div id="radioAudioContainer"></div>
-
-                </div>
+                <p id="imageCredit"></p>
 
             </div>
 
-        </section>
+            <div class="radio-bottom">
+
+                <div class="radio-display" id="radioDisplay">
+                    <p class="radio-brand">TRAVEL RADIO</p>
+                    <h3 id="stationName">SELECT A CHANNEL</h3>
+                    <p id="radioStatus">RADIO OFF</p>
+                </div>
+
+                <div class="frequency-scale">
+                    <span>88</span>
+                    <span>92</span>
+                    <span>96</span>
+                    <span>100</span>
+                    <span>104</span>
+                    <span>108 MHz</span>
+                </div>
+
+                <div class="radio-controls">
+
+                    <div class="power-control">
+                        <button
+                            id="powerButton"
+                            class="power-button"
+                            aria-label="Turn radio on or off"
+                            aria-pressed="false"
+                        >
+                            <span class="power-symbol">⏻</span>
+                        </button>
+                        <span class="control-label">POWER</span>
+                    </div>
+
+                    <div class="volume-control">
+                        <label for="volumeSlider">VOLUME</label>
+                        <input
+                            type="range"
+                            id="volumeSlider"
+                            min="0"
+                            max="100"
+                            value="50"
+                        >
+                        <span id="volumeValue">50%</span>
+                    </div>
+
+                </div>
+
+                <div id="radioStations" class="channel-knobs"></div>
+                <div id="radioAudioContainer"></div>
+
+            </div>
+
+        </div>
+
+    </section>
 
     </main>
 
 
     <footer>
         <p>
-            Weather powered by Open-Meteo ·
-            Radio powered by Radio Browser ·
-            Photos powered by Unsplash ·
-            News powered by TheNewsAPI
+            Weather powered by Open-Meteo · Radio powered by Radio Browser · Photos powered by Unsplash · News powered by TheNewsAPI
         </p>
     </footer>
 
