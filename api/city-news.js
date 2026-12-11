@@ -27,10 +27,10 @@ export default async function handler(req, res) {
         url.search = new URLSearchParams({
             api_token: API_KEY,
             search: city,
-            search_fields: "title,description",
+            search_fields: "title,description,keywords",
             language: "en",
             limit: "20",
-            sort: "published_on"
+            sort: "published_at",
         }).toString();
 
         const response = await fetch(url);
