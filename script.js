@@ -140,7 +140,7 @@ async function getWeather(city, country) {
 function displayWeather(weather) {
 
     document.getElementById("temperature").textContent =
-        Math.round(weather.temp) + "°C";
+        Math.round(weather.temp) + "°F";
 
     document.getElementById("weatherDescription").textContent =
         weather.conditions;
