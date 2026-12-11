@@ -87,6 +87,14 @@ async function searchCity() {
         document.getElementById("message").textContent =
             "City not found. Please try another destination.";
     }
+    const newsResult = results[3];
+
+    if (newsResult.status === "fulfilled") {
+        displayNews(newsResult.value.headlines);
+    } else {
+        console.error("News request failed:", newsResult.reason);
+    }
+    
 }
 
 async function getCity(city) {
@@ -156,11 +164,30 @@ async function getCityNews(city) {
 
 function displayNews(headlines) {
 
-    document.getElementById("newsLine1").textContent =
-        headlines[0] || "LOCAL NEWS TRANSMISSION";
+    const newsElements = [
+        "newsLine1",
+        "newsLine2",
+        "newsLine3",
+        "newsLine4",
+        "newsLine5",
+        "newsLine6"
+    ];
 
-    document.getElementById("newsLine2").textContent =
-        headlines[1] || "CITY / CULTURE / EVENTS";
+    console.log("Headlines received by frontend:", headlines);
+    console.log("Number of headlines:", headlines.length);
+
+    newsElements.forEach((id, index) => {
+
+        const element = document.getElementById(id);
+
+        if (!element) {
+            console.warn("Missing HTML element:", id);
+            return;
+        }
+
+        element.textContent = headlines[index] || "";
+
+    });
 }
 
 async function getLocalRadio(city, country) {
