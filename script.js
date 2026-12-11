@@ -392,19 +392,28 @@ async function getCityImage(city) {
 
 
 
+
 function displayImage(imageData) {
     const cityImage = document.getElementById("cityImage");
     const imageCredit = document.getElementById("imageCredit");
 
-    cityImage.src = imageData.imageUrl;
+    if (!imageData) {
+        imageCredit.textContent = "No city image found.";
+        return;
+    }
+
+    cityImage.src = imageData.image;
+    cityImage.style.display = "block";
 
     imageCredit.innerHTML = `
         Photo by
-        <a href="${imageData.photographerLink}" target="_blank">
+        <a href="${imageData.photographerLink}?utm_source=travel_radio&utm_medium=referral"
+           target="_blank">
             ${imageData.photographer}
         </a>
         on
-        <a href="${imageData.photoLink}" target="_blank">
+        <a href="${imageData.photoLink}?utm_source=travel_radio&utm_medium=referral"
+           target="_blank">
             Unsplash
         </a>
     `;
