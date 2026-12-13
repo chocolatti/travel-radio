@@ -63,15 +63,17 @@ input {
     text-align: center;
     color: #82715e;
     margin: 4px 0 0;
+    padding: 0;
+    line-height: 1.2;
     font-family: 'Geist', monospace;
 }
 
 .radio-section {
     width: 100%;
-    margin: 0 auto;
+    margin: -15px auto 0;
+    padding: 0;
     position: relative;
     overflow: visible;
-    padding-top: 0;
 }
 
 
